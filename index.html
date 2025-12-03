@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principles of English Language Assessment & Standard Question Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --info: #7209b7;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --border-radius: 20px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Welcome Page */
+        .welcome-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05) 0%, rgba(247, 37, 133, 0.02) 100%);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .welcome-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(67, 97, 238, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(247, 37, 133, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(76, 201, 240, 0.1) 0%, transparent 50%);
+            z-index: 0;
+            animation: pulse 15s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.05) rotate(180deg); opacity: 0.4; }
+            100% { transform: scale(1) rotate(360deg); opacity: 0.3; }
+        }
+        
+        .welcome-title {
+            font-size: 4.2rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: fadeInDown 1.2s ease;
+            letter-spacing: -0.5px;
+        }
+        
+        .welcome-subtitle {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 35px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease 0.3s both;
+            padding: 0 20px;
+        }
+        
+        .welcome-text {
+            font-size: 1.4rem;
+            color: #555;
+            max-width: 850px;
+            margin: 0 auto 50px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease 0.6s both;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-right: 4px solid var(--primary);
+        }
+        
+        .department-section {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease 0.9s both;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .department-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 250, 0.95) 100%);
+            padding: 25px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .department-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        .department-title {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-family: 'Dancing Script', 'Vazirmatn', cursive;
+            letter-spacing: 1px;
+        }
+        
+        .department-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .start-button {
+            padding: 20px 50px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease 1.2s both;
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.3);
+            overflow: hidden;
+            margin-top: 40px;
+            letter-spacing: 0.5px;
+        }
+        
+        .start-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 18px 40px rgba(67, 97, 238, 0.4);
+        }
+        
+        .start-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .start-button:hover::after {
+            left: 100%;
+        }
+        
+        .next-page-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+        
+        .next-page-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Presenter Info */
+        .presenter-info {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 300px;
+            border-right: 5px solid var(--primary);
+            animation: slideInLeft 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .presenter-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+        }
+        
+        .presenter-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .presenter-details h3 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .presenter-details p {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            background: white;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            margin: 0 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .tab:hover {
+            background: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid rgba(67, 97, 238, 0.2);
+            padding-bottom: 15px;
+        }
+        
+        .card-title i {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* True/False Section */
+        .true-false-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .tf-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tf-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tf-question {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .english-question {
+            font-family: 'Roboto', sans-serif;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-right: 3px solid var(--primary);
+        }
+        
+        .tf-vote {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .vote-option {
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .vote-true {
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+        
+        .vote-false {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning);
+            border: 2px solid var(--warning);
+        }
+        
+        .vote-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .tf-answer {
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+            background: #f8f9fa;
+            border-right: 4px solid var(--success);
+        }
+        
+        .tf-answer.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+        
+        /* Question Examples */
+        .example-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .example-box {
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .example-box-a {
+            background: rgba(248, 150, 30, 0.08);
+            border: 2px dashed var(--warning);
+        }
+        
+        .example-box-b {
+            background: rgba(76, 201, 240, 0.08);
+            border: 2px solid var(--success);
+        }
+        
+        .example-title {
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .example-box-a .example-title {
+            color: var(--warning);
+        }
+        
+        .example-box-b .example-title {
+            color: var(--success);
+        }
+        
+        /* Question Types Grid */
+        .question-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .type-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .type-name {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros-cons {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .pros, .cons {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .pros {
+            background: rgba(76, 201, 240, 0.1);
+            border-right: 3px solid var(--success);
+        }
+        
+        .cons {
+            background: rgba(248, 150, 30, 0.1);
+            border-right: 3px solid var(--warning);
+        }
+        
+        /* Bilingual Notes */
+        .bilingual-note {
+            background: rgba(114, 9, 183, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-right: 4px solid var(--info);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        
+        .bilingual-note h4 {
+            color: var(--info);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .english-note {
+            background: rgba(67, 97, 238, 0.08);
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-right: 3px solid var(--primary);
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .persian-note {
+            background: rgba(247, 37, 133, 0.08);
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-right: 3px solid var(--accent);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* Principles Grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .principle-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .principle-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .principle-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .principle-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .principle-card p {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        /* Question Analysis */
+        .question-analysis {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--accent);
+        }
+        
+        .analysis-question {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .analysis-options {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .analysis-option {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .analysis-option.option-a {
+            background: rgba(248, 150, 30, 0.1);
+            border: 2px solid var(--warning);
+            color: var(--warning);
+        }
+        
+        .analysis-option.option-b {
+            background: rgba(76, 201, 240, 0.1);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+        
+        .analysis-option:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            border-top: 2px solid #e9ecef;
+            color: #6c757d;
+            font-size: 0.95rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Thank You Page */
+        .thank-you-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05) 0%, rgba(247, 37, 133, 0.02) 100%);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .thank-you-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 70% 20%, rgba(67, 97, 238, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 30% 80%, rgba(247, 37, 133, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 60% 40%, rgba(76, 201, 240, 0.1) 0%, transparent 50%);
+            z-index: 0;
+            animation: thankYouPulse 20s infinite alternate;
+        }
+        
+        @keyframes thankYouPulse {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.2; }
+            50% { transform: scale(1.1) rotate(180deg); opacity: 0.3; }
+            100% { transform: scale(1) rotate(360deg); opacity: 0.2; }
+        }
+        
+        .thank-you-title {
+            font-size: 4rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 35px;
+            font-weight: 800;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+            animation: thankYouFadeIn 1.5s ease;
+            letter-spacing: -0.5px;
+        }
+        
+        @keyframes thankYouFadeIn {
+            from { opacity: 0; transform: scale(0.8) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        
+        .thank-you-text {
+            font-size: 1.7rem;
+            color: var(--secondary);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            animation: thankYouSlideUp 1.5s ease 0.3s both;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-right: 4px solid var(--accent);
+        }
+        
+        @keyframes thankYouSlideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .thank-you-department-section {
+            position: relative;
+            z-index: 1;
+            animation: thankYouSlideUp 1.5s ease 0.6s both;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .thank-you-department-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 250, 0.95) 100%);
+            padding: 25px 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thank-you-department-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--primary), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        .thank-you-department-title {
+            font-size: 1.9rem;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-family: 'Dancing Script', 'Vazirmatn', cursive;
+            letter-spacing: 1.5px;
+        }
+        
+        .thank-you-department-subtitle {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            font-weight: 600;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .flower {
+            font-size: 5rem;
+            color: var(--accent);
+            margin: 40px 0;
+            position: relative;
+            z-index: 1;
+            animation: flowerRotate 3s ease-in-out infinite alternate;
+            filter: drop-shadow(0 5px 15px rgba(247, 37, 133, 0.3));
+        }
+        
+        @keyframes flowerRotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        
+        .restart-button {
+            padding: 20px 50px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            animation: thankYouSlideUp 1.5s ease 0.9s both;
+            box-shadow: 0 12px 30px rgba(247, 37, 133, 0.3);
+            overflow: hidden;
+            margin-top: 40px;
+            letter-spacing: 0.5px;
+        }
+        
+        .restart-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 18px 40px rgba(247, 37, 133, 0.4);
+        }
+        
+        .restart-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .restart-button:hover::after {
+            left: 100%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .true-false-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .example-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-types-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-title, .thank-you-title {
+                font-size: 3.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .tab {
+                justify-content: center;
+            }
+            
+            .welcome-title, .thank-you-title {
+                font-size: 2.5rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .presenter-info {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin: 20px auto;
+                max-width: 100%;
+            }
+            
+            .analysis-options {
+                flex-direction: column;
+            }
+            
+            .pros-cons {
+                flex-direction: column;
+            }
+            
+            .next-page-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Slide Navigation */
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .nav-button {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .nav-button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .nav-button:disabled {
+            background: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .slide-indicator {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dee2e6;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+        }
+        
+        .highlight-box h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.4rem;
+        }
+        
+        /* Table Styles */
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .assessment-table th, .assessment-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .assessment-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .assessment-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        /* Productivity Levels */
+        .productivity-levels {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .level-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .level-1 { border-top: 5px solid #e74c3c; }
+        .level-2 { border-top: 5px solid #f39c12; }
+        .level-3 { border-top: 5px solid #3498db; }
+        .level-4 { border-top: 5px solid #2ecc71; }
+        
+        .level-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .level-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        /* Form Design Examples */
+        .form-example {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: var(--shadow);
+            border: 2px dashed #dee2e6;
+        }
+        
+        .form-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        /* Comparison Box */
+        .comparison-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid #4361ee;
+        }
+        
+        .performance-example {
+            background: rgba(76, 201, 240, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .system-example {
+            background: rgba(248, 150, 30, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        /* More Examples Section */
+        .more-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .example-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .example-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Page -->
+        <div id="welcome" class="content-section active">
+            <div class="welcome-page">
+                <h1 class="welcome-title">Welcome Dear Colleagues!</h1>
+                <h2 class="welcome-subtitle">Professional Development Workshop</h2>
+                <p class="welcome-text">Enhancing Teaching Skills through Effective Assessment and Standard Question Design in English Language Teaching</p>
+                
+                <div class="department-section">
+                    <div class="department-box">
+                        <div class="department-title">گروه زبان انگلیسی دوره اول متوسطه شهرستان خواف</div>
+                        <div class="department-subtitle">English Language Department - Junior High Schools, Khaf County</div>
+                    </div>
+                </div>
+                
+                <button class="start-button" onclick="startWorkshop()">
+                    <i class="fas fa-play-circle"></i> Start Workshop
+                </button>
+            </div>
+            
+            <!-- Next Page Button -->
+            <div class="next-page-btn" onclick="startWorkshop()" title="Go to Next Page">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+        
+        <!-- Presenter Info -->
+        <div class="presenter-info">
+            <div class="presenter-photo">
+                <img src="https://s34.picofile.com/file/8488183492/2.png" alt="A.R. Yousefzadeh">
+            </div>
+            <div class="presenter-details">
+                <h3>Designer & Presenter</h3>
+                <p>A.R. Yousefzadeh</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs (Hidden on welcome page) -->
+        <div class="tabs" style="display: none;" id="mainTabs">
+            <div class="tab" data-tab="intro">
+                <i class="fas fa-home"></i> Introduction & Basics
+            </div>
+            <div class="tab" data-tab="communication">
+                <i class="fas fa-comments"></i> Communicative Assessment
+            </div>
+            <div class="tab" data-tab="principles">
+                <i class="fas fa-ruler"></i> Assessment Principles
+            </div>
+            <div class="tab" data-tab="productivity">
+                <i class="fas fa-chart-line"></i> Productivity Levels
+            </div>
+            <div class="tab" data-tab="examples">
+                <i class="fas fa-question-circle"></i> Practical Examples
+            </div>
+            <div class="tab" data-tab="questiontypes">
+                <i class="fas fa-list-alt"></i> Question Types
+            </div>
+            <div class="tab" data-tab="truefalse">
+                <i class="fas fa-check-circle"></i> True/False Questions
+            </div>
+        </div>
+        
+        <!-- Content Sections -->
+        <div id="intro" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-home"></i>
+                    <span>Introduction: Philosophy of Language Assessment</span>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-lightbulb"></i> Key Insight</h3>
+                    <p>The main purpose of language is <strong>communication</strong>. Therefore, assessment should determine whether students have achieved communicative competence (speaking or writing).</p>
+                </div>
+                
+                <div class="bilingual-note">
+                    <h4><i class="fas fa-language"></i> Challenge of Traditional Assessment</h4>
+                    <p>In the traditional system, many students achieved high scores but neither they nor their teachers believed they had truly learned English or acquired communicative ability.</p>
+                </div>
+                
+                <div class="english-note">
+                    <h4><i class="fas fa-balance-scale"></i> Validity & Reliability in Question Design</h4>
+                    <p><strong>Validity:</strong> Does the test measure what it claims to measure? A valid English test should measure communicative ability, not just grammar knowledge.</p>
+                    <p><strong>Reliability:</strong> Would the test produce consistent results if administered multiple times? Clear instructions, unambiguous questions, and consistent scoring contribute to reliability.</p>
+                </div>
+                
+                <div class="persian-note">
+                    <h4><i class="fas fa-clipboard-check"></i> نکته: اعتبار و پایایی در طراحی سوال</h4>
+                    <p><strong>اعتبار (Validity):</strong> آزمون باید دقیقاً همان چیزی را اندازه‌گیری کند که ادعا می‌کند. آزمون زبان باید توانایی ارتباطی را بسنجد، نه فقط دانش گرامری.</p>
+                    <p><strong>پایایی (Reliability):</strong> آزمون باید در شرایط یکسان نتایج مشابهی تولید کند. دستورالعمل‌های واضح، سوالات بدون ابهام و سیستم تصحیح یکنواخت به پایایی کمک می‌کنند.</p>
+                </div>
+                
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Purpose-Driven</h3>
+                        <p>Assessment should serve teaching, not vice versa</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            ارزشیابی باید در خدمت آموزش باشد، نه برعکس
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Formative Assessment</h3>
+                        <p>Ongoing assessment to improve learning</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            ارزشیابی تکوینی برای بهبود مستمر یادگیری
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Summative Assessment</h3>
+                        <p>Evaluation at the end of learning period</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            ارزشیابی پایانی در پایان دوره یادگیری
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-box">
+                    <h4><i class="fas fa-exchange-alt"></i> Formative vs. Summative Assessment</h4>
+                    <div class="english-note">
+                        <p><strong>Formative Assessment:</strong> Occurs DURING instruction. Provides feedback to improve learning. Examples: classroom observations, quizzes, questioning during lessons.</p>
+                        <p><strong>Summative Assessment:</strong> Occurs AFTER instruction. Measures learning outcomes for grading. Examples: final exams, standardized tests, end-of-unit tests.</p>
+                    </div>
+                    <div class="persian-note">
+                        <h4><i class="fas fa-language"></i> تفاوت ارزشیابی تکوینی و پایانی</h4>
+                        <p><strong>ارزشیابی تکوینی:</strong> در حین آموزش انجام می‌شود. هدف آن بهبود یادگیری است. مثال: مشاهده کلاسی، آزمون‌های کوتاه، پرسش و پاسخ در کلاس.</p>
+                        <p><strong>ارزشیابی پایانی:</strong> پس از پایان آموزش انجام می‌شود. هدف آن اندازه‌گیری نتایج یادگیری برای نمره‌دهی است. مثال: امتحانات پایانی، آزمون‌های استاندارد، آزمون پایان واحد.</p>
+                    </div>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('communication')">
+                        Next: Communicative Assessment <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="slide-indicator">
+                        <div class="indicator-dot"></div>
+                        <div class="indicator-dot"></div>
+                        <div class="indicator-dot"></div>
+                        <div class="indicator-dot"></div>
+                        <div class="indicator-dot"></div>
+                        <div class="indicator-dot"></div>
+                        <div class="indicator-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="communication" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-comments"></i>
+                    <span>Features of Valid Tests Based on Communicative Approach</span>
+                </div>
+                
+                <div class="bilingual-note">
+                    <h4><i class="fas fa-check-double"></i> Three Key Features of Valid Tests</h4>
+                    <ol style="margin-right: 20px; line-height: 2;">
+                        <li><strong>Productivity (بازدهی):</strong> Questions should have appropriate output levels</li>
+                        <li><strong>Performance Reference (مرجع عملکرد):</strong> Assessing language use, not just language knowledge</li>
+                        <li><strong>Direct (مستقیم):</strong> Questions should be direct and integrated</li>
+                    </ol>
+                </div>
+                
+                <div class="english-note">
+                    <h4><i class="fas fa-project-diagram"></i> Performance Reference vs. System Reference</h4>
+                    <p><strong>System Reference:</strong> Tests language knowledge (grammar rules, vocabulary definitions). Example: "Make this sentence negative: She is a teacher."</p>
+                    <p><strong>Performance Reference:</strong> Tests ability to USE language for communication. Example: "Is he always angry? No, ......" (Student must understand context and respond appropriately).</p>
+                </div>
+                
+                <div class="persian-note">
+                    <h4><i class="fas fa-language"></i> نکته: تفاوت Performance و System Reference</h4>
+                    <p>سوالات <strong>System Reference</strong> فقط دانش زبانی را می‌سنجند (مثلاً قواعد گرامری). اما سوالات <strong>Performance Reference</strong> توانایی استفاده از زبان را در موقعیت‌های واقعی می‌سنجند.</p>
+                </div>
+                
+                <div class="example-container">
+                    <div class="example-box example-box-a">
+                        <div class="example-title">
+                            <i class="fas fa-question"></i> Example A
+                        </div>
+                        <p>Make this sentence negative:</p>
+                        <p style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; text-align: center; font-family: 'Roboto', sans-serif;">
+                            She is a teacher.
+                        </p>
+                    </div>
+                    
+                    <div class="example-box example-box-b">
+                        <div class="example-title">
+                            <i class="fas fa-question"></i> Example B
+                        </div>
+                        <p>Answer the following question:</p>
+                        <p style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; text-align: center; font-family: 'Roboto', sans-serif;">
+                            Is he always angry? No, ......
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="question-analysis">
+                    <div class="analysis-question">
+                        <i class="fas fa-question-circle" style="color: var(--accent); margin-left: 10px;"></i>
+                        Which question is more standard for assessing communicative ability?
+                    </div>
+                    <div class="analysis-options">
+                        <div class="analysis-option option-a" onclick="showAnalysisResult(this, 'option-a', 'Example A is less effective because:<br>1. It only tests grammar knowledge (System Reference)<br>2. No context or real communication<br>3. Mechanical transformation without meaning<br>4. Doesn\'t assess if student can USE the language')">
+                            Example A (Make negative)
+                        </div>
+                        <div class="analysis-option option-b" onclick="showAnalysisResult(this, 'option-b', 'Example B is more effective because:<br>1. Tests language USE in context (Performance Reference)<br>2. Requires understanding meaning, not just form<br>3. Simulates real communication situation<br>4. Assesses both comprehension and production')">
+                            Example B (Answer question)
+                        </div>
+                    </div>
+                    <div id="analysis-result" style="display: none; padding: 15px; background: #f8f9fa; border-radius: 10px; margin-top: 15px;">
+                        <!-- Result will be shown here -->
+                    </div>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('intro')">
+                        <i class="fas fa-arrow-right"></i> Previous
+                    </button>
+                    <button class="nav-button" onclick="changeTab('principles')">
+                        Next: Assessment Principles <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="principles" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-ruler"></i>
+                    <span>Essential Principles of Standard Question Design</span>
+                </div>
+                
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Clarity</h3>
+                        <p>Questions should be clear and unambiguous</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            سوالات باید واضح و بدون ابهام باشند
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Fairness</h3>
+                        <p>No disadvantage to any student group</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            نباید برای هیچ گروهی از دانش‌آموزان مزاحمت ایجاد کند
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Appropriate Timing</h3>
+                        <p>Sufficient time for all students to respond</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            زمان کافی برای پاسخگویی همه دانش‌آموزان
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Integration</h3>
+                        <p>Test integrated skills, not isolated elements</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            آزمون مهارت‌های یکپارچه، نه عناصر جداگانه
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Authenticity</h3>
+                        <p>Reflect real-world language use</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            بازتاب‌دهنده استفاده واقعی از زبان باشد
+                        </div>
+                    </div>
+                    
+                    <div class="principle-card">
+                        <div class="principle-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Washback Effect</h3>
+                        <p>Positive influence on teaching and learning</p>
+                        <div class="persian-note" style="margin-top: 10px; padding: 10px; font-size: 0.85rem;">
+                            تأثیر مثبت بر آموزش و یادگیری داشته باشد
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-example">
+                    <div class="form-title">فرمت سربرگ استاندارد آزمون</div>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 50%; padding: 10px; border: 1px solid #dee2e6;"><strong>نام:</strong> ......</td>
+                            <td style="width: 50%; padding: 10px; border: 1px solid #dee2e6;" rowspan="3">آزمون زبان انگلیسی<br>پایه: نهم<br>تاریخ: ............</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>نام خانوادگی:</strong> ......</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>آموزشگاه:</strong> ......</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="padding: 15px; border: 1px solid #dee2e6; text-align: center; background: #f8f9fa;">
+                                <strong>درس: زبان انگلیسی</strong> | 
+                                <strong>تاریخ امتحان:</strong> ...... | 
+                                <strong>مدت زمان:</strong> ...... | 
+                                <strong>تعداد صفحات:</strong> ...... | 
+                                <strong>تعداد سوالات:</strong> ......
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-table"></i> توزیع نمرات مهارت‌ها (پیشنهادی)</h3>
+                    <table style="width: 100%; color: white; text-align: center;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 15px; background: rgba(255,255,255,0.2);">Listening</th>
+                                <th style="padding: 15px; background: rgba(255,255,255,0.2);">Speaking</th>
+                                <th style="padding: 15px; background: rgba(255,255,255,0.2);">Reading & Writing</th>
+                                <th style="padding: 15px; background: rgba(255,255,255,0.2);">نمره کل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 15px;">۵ نمره</td>
+                                <td style="padding: 15px;">۵ نمره</td>
+                                <td style="padding: 15px;">۱۰ نمره</td>
+                                <td style="padding: 15px; font-weight: 700;">۲۰ نمره</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bilingual-note">
+                    <h4><i class="fas fa-pen-fancy"></i> مثال عملی: پاراگراف نویسی با سناریو</h4>
+                    <p><strong>سناریو:</strong> پدر و مادر کیوان هر سال جهت معاینه چشم، او را به مشهد می‌برند. قرار است فردا ساعت ۸ صبح با هواپیما به آنجا بروند... مادربزرگ کیوان که ساکن لندن است تماس گرفته و جویای حالشان می‌شود.</p>
+                    <p><strong>سوالات:</strong> Is Keyvan upset? What is he doing now? How are you going to Mashhad? Where do you usually stay in Mashhad?</p>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('communication')">
+                        <i class="fas fa-arrow-right"></i> Previous
+                    </button>
+                    <button class="nav-button" onclick="changeTab('productivity')">
+                        Next: Productivity Levels <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="productivity" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Four Levels of Productivity in Questions</span>
+                </div>
+                
+                <div class="productivity-levels">
+                    <div class="level-card level-1">
+                        <div class="level-number">1</div>
+                        <div class="level-title">Recognition</div>
+                        <p>Lowest level • Student can answer without understanding meaning</p>
+                    </div>
+                    
+                    <div class="level-card level-2">
+                        <div class="level-number">2</div>
+                        <div class="level-title">Comprehension</div>
+                        <p>Understanding meaning • But no production required</p>
+                    </div>
+                    
+                    <div class="level-card level-3">
+                        <div class="level-number">3</div>
+                        <div class="level-title">Comprehension & Production</div>
+                        <p>Understanding + Production • Good validity</p>
+                    </div>
+                    
+                    <div class="level-card level-4">
+                        <div class="level-number">4</div>
+                        <div class="level-title">Production</div>
+                        <p>Highest level • Production without guidance</p>
+                    </div>
+                </div>
+                
+                <div class="bilingual-note">
+                    <h4><i class="fas fa-chart-bar"></i> Analysis of Productivity Levels in Tests</h4>
+                    <p>For valid assessment of communicative skills, at least <strong>60-70%</strong> of questions should be at levels 3 and 4 (green zone).</p>
+                </div>
+                
+                <table class="assessment-table">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Question Type</th>
+                            <th>Example</th>
+                            <th>Validity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Recognition</td>
+                            <td>Choose the correct option: He is (study/studying)</td>
+                            <td>Very Low</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Comprehension</td>
+                            <td>Complete sentences with given words</td>
+                            <td>Low</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Comprehension & Production</td>
+                            <td>Write a paragraph based on a picture</td>
+                            <td>Good</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Production</td>
+                            <td>Write about your family</td>
+                            <td>Excellent</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="english-note">
+                    <h4><i class="fas fa-list-ol"></i> Complete Examples of Each Productivity Level</h4>
+                    
+                    <div class="level-examples">
+                        <div class="system-example">
+                            <h5>Level 1: Recognition Example</h5>
+                            <p><strong>Question:</strong> Choose the correct form:</p>
+                            <p>My brother is (study / studying) for his exam.</p>
+                            <p><strong>Analysis:</strong> Student can answer based on grammatical pattern recognition without understanding the meaning.</p>
+                        </div>
+                        
+                        <div class="system-example">
+                            <h5>Level 2: Comprehension Example</h5>
+                            <p><strong>Question:</strong> Complete with words from the box:</p>
+                            <p>happy - sad - angry</p>
+                            <p>When he lost his phone, he felt very ______.</p>
+                            <p><strong>Analysis:</strong> Requires understanding meaning but no language production.</p>
+                        </div>
+                        
+                        <div class="performance-example">
+                            <h5>Level 3: Comprehension & Production Example</h5>
+                            <p><strong>Question:</strong> Look at the picture and write 3 sentences about what people are doing.</p>
+                            <p><strong>Analysis:</strong> Requires both understanding (interpreting the picture) and language production.</p>
+                        </div>
+                        
+                        <div class="performance-example">
+                            <h5>Level 4: Production Example</h5>
+                            <p><strong>Question:</strong> Write an email to your English friend describing your last weekend.</p>
+                            <p><strong>Analysis:</strong> Requires language production without specific guidance, simulating real communication.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('principles')">
+                        <i class="fas fa-arrow-right"></i> Previous
+                    </button>
+                    <button class="nav-button" onclick="changeTab('examples')">
+                        Next: Practical Examples <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="examples" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Practical Examples: Question Analysis</span>
+                </div>
+                
+                <div class="example-container">
+                    <div class="example-box example-box-a">
+                        <div class="example-title">
+                            <i class="fas fa-question"></i> Example A
+                        </div>
+                        <p>Complete the dialogue with given words:</p>
+                        <div class="form-example">
+                            <p>First – Last – old – name – birthday</p>
+                            <p>A: What is your ...... name? B: Ali.</p>
+                            <p>B: What is your ...... name? B: Moradi</p>
+                            <p>A: How .... are you? B: I’m 32.</p>
+                            <p>A: When is your ...... . B: In Tir.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box example-box-b">
+                        <div class="example-title">
+                            <i class="fas fa-question"></i> Example B
+                        </div>
+                        <p>Complete the form based on the text message:</p>
+                        <div class="form-example">
+                            <p>First name: ...... Last name: ......</p>
+                            <p>Father’s name: ......Age: ...... Month of birth: ......</p>
+                            <p>Phone number: ......</p>
+                            <p style="background: #e9ecef; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                محمد ناصری فرزند احمد متولد بهمن ۱۳۷۰<br>
+                                شماره تماس ۹۱۱۵۶۲۱۲۴۵
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-analysis">
+                    <div class="analysis-question">
+                        <i class="fas fa-question-circle" style="color: var(--accent); margin-left: 10px;"></i>
+                        Which question is better for assessing communicative skills?
+                    </div>
+                    <div class="analysis-options">
+                        <div class="analysis-option option-a" onclick="showAnalysisResult(this, 'example-a-analysis', 'Example A is less effective because:<br>1. No production element (Level 2: Comprehension only)<br>2. Indirect approach<br>3. System Reference (tests isolated vocabulary)<br>4. Mechanical exercise, not real communication')">
+                            Example A (Dialogue completion)
+                        </div>
+                        <div class="analysis-option option-b" onclick="showAnalysisResult(this, 'example-b-analysis', 'Example B is more effective because:<br>1. Includes production element (Level 3)<br>2. Direct approach<br>3. Performance Reference (tests information transfer)<br>4. Authentic task similar to real-life situations')">
+                            Example B (Form completion)
+                        </div>
+                    </div>
+                    <div id="analysis-result-example" style="display: none; padding: 15px; background: #f8f9fa; border-radius: 10px; margin-top: 15px;">
+                        <!-- Result will be shown here -->
+                    </div>
+                </div>
+                
+                <div class="more-examples">
+                    <div class="example-item">
+                        <h4><i class="fas fa-question" style="color: var(--primary);"></i> Example C: Multiple Choice</h4>
+                        <p><strong>Question:</strong> Choose the correct option:</p>
+                        <p>My father is a ...... man.<br>shy – talkative – serious</p>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>این سوال از نوع Recognition (سطح ۱) است و فقط تشخیص واژه را می‌سنجد.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <h4><i class="fas fa-question" style="color: var(--primary);"></i> Example D: Writing Task</h4>
+                        <p><strong>Question:</strong> Write about personality traits of four family members or friends:</p>
+                        <p>Hello. My name is ...... I’m a......</p>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>این سوال از نوع Production (سطح ۴) است و تولید زبان را در بافت واقعی می‌سنجد.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <h4><i class="fas fa-question" style="color: var(--primary);"></i> Example E: Picture Description</h4>
+                        <p><strong>Question:</strong> Look at the picture and write 5 sentences about what people are doing.</p>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>این سوال از نوع Comprehension & Production (سطح ۳) است و هم درک و هم تولید زبان را می‌سنجد.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-item">
+                        <h4><i class="fas fa-question" style="color: var(--primary);"></i> Example F: Role Play</h4>
+                        <p><strong>Question:</strong> You are in a restaurant. Order food from the menu and ask about the price.</p>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>این سوال از نوع Performance Assessment است و استفاده از زبان در موقعیت واقعی را می‌سنجد.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="english-note">
+                    <h4><i class="fas fa-clipboard-check"></i> Important Design Tips</h4>
+                    <p>Use <strong>scenarios</strong> to present questions: For example, "Amir is on a trip with his family when something happens..." This makes assessments more authentic and engaging.</p>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('productivity')">
+                        <i class="fas fa-arrow-right"></i> Previous
+                    </button>
+                    <button class="nav-button" onclick="changeTab('questiontypes')">
+                        Next: Question Types <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="questiontypes" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-list-alt"></i>
+                    <span>Question Types: Advantages & Disadvantages</span>
+                </div>
+                
+                <div class="question-types-grid">
+                    <div class="type-card">
+                        <div class="type-name">
+                            <i class="fas fa-list-ol" style="color: var(--primary);"></i> Multiple Choice
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h5>Advantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Easy to score</li>
+                                    <li>Objective</li>
+                                    <li>Covers wide content</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h5>Disadvantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Encourages guessing</li>
+                                    <li>Tests recognition, not production</li>
+                                    <li>Difficult to write good distractors</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>برای سوالات ارتباطی، سوالات چهارگزینه‌ای باید در بافت واقعی طراحی شوند، نه به صورت جداگانه.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-name">
+                            <i class="fas fa-pen-alt" style="color: var(--primary);"></i> Short Answer
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h5>Advantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Tests recall, not recognition</li>
+                                    <li>Reduces guessing</li>
+                                    <li>Easier to construct</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h5>Disadvantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>More subjective scoring</li>
+                                    <li>Time-consuming to grade</li>
+                                    <li>Spelling errors complicate scoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>سوالات کوتاه پاسخ باید در بافت معنادار مطرح شوند، نه به صورت جمله‌های جداگانه.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-name">
+                            <i class="fas fa-file-alt" style="color: var(--primary);"></i> Essay/Writing
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h5>Advantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Tests integrated skills</li>
+                                    <li>Assesses higher-order thinking</li>
+                                    <li>Authentic communication</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h5>Disadvantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Time-consuming to score</li>
+                                    <li>Scoring can be subjective</li>
+                                    <li>Limited content coverage</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>برای انشا، موضوع باید مشخص و محدود باشد و روبریک (معیارهای تصحیح) ارائه شود.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-name">
+                            <i class="fas fa-tasks" style="color: var(--primary);"></i> Performance Assessment
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h5>Advantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>High authenticity</li>
+                                    <li>Tests real-world language use</li>
+                                    <li>Positive washback effect</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h5>Disadvantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Time-consuming to administer</li>
+                                    <li>Logistically challenging</li>
+                                    <li>Requires careful scoring training</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>ارزشیابی عملکردی شامل نمایش نقش، ارائه، پروژه و مصاحبه است که مهارت‌های یکپارچه را می‌سنجد.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-name">
+                            <i class="fas fa-check-circle" style="color: var(--primary);"></i> True/False
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h5>Advantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Very easy to score</li>
+                                    <li>Covers wide content quickly</li>
+                                    <li>Simple to construct</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h5>Disadvantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>High guessing probability (50%)</li>
+                                    <li>Often tests trivial facts</li>
+                                    <li>Limited ability to test deep understanding</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>سوالات صحیح/غلط برای ارزشیابی مهارت‌های ارتباطی اعتبار کمی دارند مگر در بافت واقعی استفاده شوند.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="type-card">
+                        <div class="type-name">
+                            <i class="fas fa-puzzle-piece" style="color: var(--primary);"></i> Matching
+                        </div>
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h5>Advantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Tests recognition of relationships</li>
+                                    <li>Compact format</li>
+                                    <li>Easy to score</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h5>Disadvantages:</h5>
+                                <ul style="margin-right: 15px;">
+                                    <li>Often tests isolated vocabulary</li>
+                                    <li>Process of elimination can help guessing</li>
+                                    <li>Limited to testing recognition</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="persian-note" style="margin-top: 15px; padding: 10px;">
+                            <h4><i class="fas fa-language"></i> نکته</h4>
+                            <p>سوالات وصل کردنی باید ارتباط معناداری بین آیتم‌ها برقرار کنند، نه صرفاً تطابق واژه‌ها.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bilingual-note">
+                    <h4><i class="fas fa-lightbulb"></i> Key Recommendation</h4>
+                    <p>For communicative assessment, use a <strong>balanced mix</strong> of question types with emphasis on performance-based and production tasks (Levels 3 & 4 of Productivity).</p>
+                    <div class="persian-note" style="margin-top: 15px;">
+                        <p>برای ارزشیابی ارتباطی، از ترکیب متعادلی از انواع سوالات با تأکید بر وظایف عملکردی و تولیدی (سطوح ۳ و ۴ Productivity) استفاده کنید.</p>
+                    </div>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('examples')">
+                        <i class="fas fa-arrow-right"></i> Previous
+                    </button>
+                    <button class="nav-button" onclick="changeTab('truefalse')">
+                        Next: True/False Questions <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="truefalse" class="content-section">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-check-circle"></i>
+                    <span>True/False Questions</span>
+                </div>
+                
+                <div class="true-false-grid">
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            In communicative assessment, vocabulary and grammar multiple-choice questions can effectively measure communicative skills.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>False</strong> - Vocabulary and grammar multiple-choice questions are mainly <strong>Discrete Point</strong> and <strong>Indirect</strong> types that don't assess integrated communicative skills.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                این نوع سوالات فقط دانش زبانی جداگانه را می‌سنجند، نه توانایی استفاده از زبان در بافت واقعی ارتباطی.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            Using scenarios in question design makes tests more authentic and communicative.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>True</strong> - Scenarios simulate real communicative situations and give questions <strong>Authenticity</strong>.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                استفاده از سناریو (مثل ماجرای امیر و خانواده‌اش) درک و engagement دانش‌آموز را افزایش می‌دهد.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            In a standard test, questions should focus on vocabulary, grammar, and conversation from the lessons.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>True</strong> - But with an <strong>Integrated</strong> approach, not separately. The traditional boundaries between grammar, vocabulary, and comprehension questions may not be very correct.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته مهم</h4>
+                                سوال "What is he doing?" نه یک سوال گرامری صرف است و نه واژگانی؛ یک سوال زبان انگلیسی است با همه اجزای آن (Integrated).
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            In communicative assessment, minor grammatical or spelling errors should result in complete score deduction.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>False</strong> - In the communicative approach, if meaning has been communicated, minor errors should not result in complete score deduction.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                اگر دانش‌آموز بنویسد: "He filling out a furm" - ساختار گرامری و املایی مشکل دارد، اما معنا انتقال یافته است. بنابراین می‌تواند نیمی از نمره را کسب کند.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            Formative assessment is only for grading students at the end of a course.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>False</strong> - Formative assessment is ongoing and helps teachers adjust instruction. It's for improving learning, not for final grading.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                ارزشیابی تکوینی در طول فرآیند آموزش انجام می‌شود و هدف آن بهبود یادگیری است، نه دادن نمره نهایی.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            Performance assessment is more valid than traditional tests for measuring communicative competence.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>True</strong> - Performance assessment evaluates ability to use language in real-world tasks, which better reflects communicative competence than isolated skill tests.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                ارزشیابی عملکردی توانایی استفاده از زبان در وظایف واقعی را می‌سنجد که بازتاب بهتری از شایستگی ارتباطی نسبت به آزمون‌های مهارت‌های جداگانه است.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            True/False questions are excellent for assessing deep understanding of language concepts.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>False</strong> - True/False questions often test surface-level knowledge and have a 50% guessing probability, making them poor for assessing deep understanding.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                سوالات صحیح/غلط اغلب دانش سطحی را می‌سنجند و ۵۰٪ احتمال حدس زدن دارند، بنابراین برای سنجش درک عمیق مناسب نیستند.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            Direct questions that require integrated language use are better than indirect questions testing isolated elements.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>True</strong> - Direct questions assess how well students can use language as a whole, while indirect questions only test separate components like grammar or vocabulary.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                سوالات مستقیم که استفاده یکپارچه از زبان را می‌سنجند بهتر از سوالات غیرمستقیم که عناصر جداگانه را می‌سنجند هستند.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            Listening tests should only use recorded materials from native speakers.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>False</strong> - Listening tests can include various accents and speaker types. What matters is clarity and appropriateness for the students' level, not just native speaker recordings.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                آزمون‌های شنیداری می‌توانند شامل لهجه‌ها و انواع گویندگان مختلف باشد. آنچه اهمیت دارد وضوح و تناسب با سطح دانش‌آموزان است، نه فقط ضبط‌های گویندگان بومی.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tf-card" onclick="toggleAnswer(this)">
+                        <div class="english-question">
+                            Rubrics are essential for fair and consistent scoring of writing and speaking tasks.
+                        </div>
+                        <div class="tf-vote">
+                            <div class="vote-option vote-true" onclick="event.stopPropagation(); voteTrue(this)">True</div>
+                            <div class="vote-option vote-false" onclick="event.stopPropagation(); voteFalse(this)">False</div>
+                        </div>
+                        <div class="tf-answer">
+                            <strong>True</strong> - Rubrics provide clear criteria for assessment, reduce subjectivity, help students understand expectations, and ensure consistent scoring across different evaluators.
+                            <div class="persian-note" style="margin-top: 15px; padding: 12px;">
+                                <h4><i class="fas fa-language"></i> نکته</h4>
+                                روبریک‌ها معیارهای واضحی برای ارزشیابی ارائه می‌دهند، ذهنی‌گرایی را کاهش می‌دهند، به دانش‌آموزان در درک انتظارات کمک می‌کنند و اطمینان از تصحیح یکنواخت توسط ارزیابان مختلف را فراهم می‌کنند.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-clipboard-list"></i> Summary of Standard Question Design Principles</h3>
+                    <ol style="margin-right: 20px; line-height: 1.8;">
+                        <li>At least 60-70% of questions should be at Productivity Levels 3 and 4</li>
+                        <li>Use Performance Reference questions instead of System Reference</li>
+                        <li>Design Direct and Integrated questions</li>
+                        <li>Use realistic scenarios and relevant images</li>
+                        <li>Don't deduct full scores for minor errors if meaning is communicated</li>
+                        <li>Assessment should serve teaching, not vice versa</li>
+                    </ol>
+                </div>
+                
+                <div class="slide-nav">
+                    <button class="nav-button" onclick="changeTab('questiontypes')">
+                        <i class="fas fa-arrow-right"></i> Previous
+                    </button>
+                    <button class="nav-button" onclick="showThankYou()">
+                        Finish Workshop <i class="fas fa-flag-checkered"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Thank You Page -->
+        <div id="thankyou" class="content-section">
+            <div class="thank-you-page">
+                <h1 class="thank-you-title">Thank You Dear Colleagues!</h1>
+                <p class="thank-you-text">
+                    Thank you for your attention and participation in this professional development workshop.<br>
+                    We hope this session has provided valuable insights into effective assessment and standard question design for English language teaching.
+                </p>
+                
+                <div class="flower">
+                    <i class="fas fa-spa"></i>
+                </div>
+                
+                <div class="thank-you-department-section">
+                    <div class="thank-you-department-box">
+                        <div class="thank-you-department-title">گروه زبان انگلیسی دوره اول متوسطه شهرستان خواف</div>
+                        <div class="thank-you-department-subtitle">English Language Department - Junior High Schools, Khaf County</div>
+                    </div>
+                </div>
+                
+                <button class="restart-button" onclick="restartWorkshop()">
+                    <i class="fas fa-redo"></i> Restart Workshop
+                </button>
+            </div>
+            
+            <!-- Next Page Button -->
+            <div class="next-page-btn" onclick="restartWorkshop()" title="Restart Workshop">
+                <i class="fas fa-redo"></i>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Examining Principles of Performance Assessment and Standard Question Design in English Language Based on Communicative Approach</p>
+            <p style="margin-top: 10px; font-weight: 600; color: var(--primary);">Goal: Designing tests that truly measure students' communicative skills</p>
+        </div>
+    </div>
+
+    <script>
+        // Start workshop function
+        function startWorkshop() {
+            document.getElementById('welcome').classList.remove('active');
+            document.getElementById('intro').classList.add('active');
+            document.getElementById('mainTabs').style.display = 'flex';
+            updateIndicators('intro');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Restart workshop function
+        function restartWorkshop() {
+            document.getElementById('thankyou').classList.remove('active');
+            document.getElementById('welcome').classList.add('active');
+            document.getElementById('mainTabs').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Show thank you page
+        function showThankYou() {
+            document.getElementById('truefalse').classList.remove('active');
+            document.getElementById('thankyou').classList.add('active');
+            document.getElementById('mainTabs').style.display = 'none';
+            updateIndicators('thankyou');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Tab navigation
+        function changeTab(tabId) {
+            // Hide all content sections except welcome and thankyou
+            document.querySelectorAll('.content-section').forEach(section => {
+                if (!section.id.includes('welcome') && !section.id.includes('thankyou')) {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected content section
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to selected tab
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Update slide indicators
+            updateIndicators(tabId);
+            
+            // Scroll to top of content
+            window.scrollTo({ top: 250, behavior: 'smooth' });
+        }
+        
+        // Update slide indicators
+        function updateIndicators(activeTab) {
+            const tabs = ['intro', 'communication', 'principles', 'productivity', 'examples', 'questiontypes', 'truefalse'];
+            const indicators = document.querySelectorAll('.indicator-dot');
+            
+            tabs.forEach((tab, index) => {
+                if (indicators[index]) {
+                    if (tab === activeTab) {
+                        indicators[index].classList.add('active');
+                    } else {
+                        indicators[index].classList.remove('active');
+                    }
+                }
+            });
+        }
+        
+        // Toggle True/False answers
+        function toggleAnswer(card) {
+            const answer = card.querySelector('.tf-answer');
+            const isShowing = answer.classList.contains('show');
+            
+            // Hide all answers first
+            document.querySelectorAll('.tf-answer').forEach(ans => {
+                ans.classList.remove('show');
+            });
+            
+            // If the clicked answer wasn't showing, show it
+            if (!isShowing) {
+                answer.classList.add('show');
+            }
+        }
+        
+        // Vote functions for True/False
+        function voteTrue(element) {
+            const card = element.closest('.tf-card');
+            const voteOptions = card.querySelectorAll('.vote-option');
+            
+            // Reset all vote options
+            voteOptions.forEach(option => {
+                option.style.transform = 'scale(1)';
+                option.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected option
+            element.style.transform = 'scale(1.05)';
+            element.style.boxShadow = '0 5px 15px rgba(76, 201, 240, 0.4)';
+            
+            // Show answer after voting
+            setTimeout(() => {
+                card.querySelector('.tf-answer').classList.add('show');
+            }, 500);
+        }
+        
+        function voteFalse(element) {
+            const card = element.closest('.tf-card');
+            const voteOptions = card.querySelectorAll('.vote-option');
+            
+            // Reset all vote options
+            voteOptions.forEach(option => {
+                option.style.transform = 'scale(1)';
+                option.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected option
+            element.style.transform = 'scale(1.05)';
+            element.style.boxShadow = '0 5px 15px rgba(248, 150, 30, 0.4)';
+            
+            // Show answer after voting
+            setTimeout(() => {
+                card.querySelector('.tf-answer').classList.add('show');
+            }, 500);
+        }
+        
+        // Show analysis result
+        function showAnalysisResult(element, type, message) {
+            let resultDiv;
+            
+            if (type === 'option-a' || type === 'option-b') {
+                resultDiv = document.getElementById('analysis-result');
+            } else if (type === 'example-a-analysis' || type === 'example-b-analysis') {
+                resultDiv = document.getElementById('analysis-result-example');
+            } else {
+                resultDiv = document.getElementById('analysis-result-personality');
+            }
+            
+            // Reset all options
+            const allOptions = element.closest('.analysis-options').querySelectorAll('.analysis-option');
+            allOptions.forEach(option => {
+                option.style.transform = 'translateY(0)';
+                option.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected option
+            element.style.transform = 'translateY(-5px)';
+            element.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.15)';
+            
+            // Show result message
+            if (message) {
+                resultDiv.innerHTML = `
+                    <div style="display: flex; align-items: start; gap: 15px;">
+                        <i class="fas fa-${type.includes('option-b') || type.includes('example-b') || type.includes('example-d') ? 'check-circle' : 'exclamation-circle'}" 
+                           style="color: ${type.includes('option-b') || type.includes('example-b') || type.includes('example-d') ? 'var(--success)' : 'var(--warning)'}; font-size: 1.5rem;"></i>
+                        <div>
+                            <h4 style="color: ${type.includes('option-b') || type.includes('example-b') || type.includes('example-d') ? 'var(--success)' : 'var(--warning)'}; margin-bottom: 10px;">
+                                ${type.includes('option-b') || type.includes('example-b') || type.includes('example-d') ? 'More Standard Question' : 'Less Standard Question'}
+                            </h4>
+                            <p>${message}</p>
+                        </div>
+                    </div>
+                `;
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        // Add click events to tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                changeTab(tabId);
+            });
+        });
+        
+        // Initialize welcome page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show welcome page by default
+            document.getElementById('welcome').classList.add('active');
+            
+            // Initialize indicators
+            const indicators = document.querySelectorAll('.indicator-dot');
+            if (indicators[0]) {
+                indicators[0].classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
